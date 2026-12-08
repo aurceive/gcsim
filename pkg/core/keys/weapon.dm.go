@@ -73,6 +73,7 @@ const (
 	BladeOfAtonement                              // bladeofatonement
 	BloodsoakedRuins                              // bloodsoakedruins
 	BloodtaintedGreatsword                        // bloodtaintedgreatsword
+	BreezeborneRefrain                            // breezebornerefrain
 	CalamityOfEshu                                // calamityofeshu
 	CalamityQueller                               // calamityqueller
 	CashflowSupervision                           // cashflowsupervision
@@ -221,6 +222,7 @@ const (
 	SerenitysCall                                 // serenityscall
 	SerpentSpine                                  // serpentspine
 	SharpshootersOath                             // sharpshootersoath
+	Silverdawn                                    // silverdawn
 	SilvershowerHeartstrings                      // silvershowerheartstrings
 	SilverSword                                   // silversword
 	SkyriderGreatsword                            // skyridergreatsword
@@ -293,7 +295,6 @@ const (
 	StarsealedEdict                               // starsealededict
 	NewBough                                      // newbough
 	WintersHeavyHeart                             // wintersheavyheart
-	BreezeborneRefrain                            // breezebornerefrain
 	HereticsMoltenBlade                           // hereticsmoltenblade
 	HymnOfTheMaelstrom                            // hymnofthemaelstrom
 	InvalidWeapon                                 // invalidweapon
@@ -331,6 +332,7 @@ var _WeaponNames = [...]string{
 	"bladeofatonement",
 	"bloodsoakedruins",
 	"bloodtaintedgreatsword",
+	"breezebornerefrain",
 	"calamityofeshu",
 	"calamityqueller",
 	"cashflowsupervision",
@@ -479,6 +481,7 @@ var _WeaponNames = [...]string{
 	"serenityscall",
 	"serpentspine",
 	"sharpshootersoath",
+	"silverdawn",
 	"silvershowerheartstrings",
 	"silversword",
 	"skyridergreatsword",
@@ -551,7 +554,6 @@ var _WeaponNames = [...]string{
 	"starsealededict",
 	"newbough",
 	"wintersheavyheart",
-	"breezebornerefrain",
 	"hereticsmoltenblade",
 	"hymnofthemaelstrom",
 	"invalidweapon",
@@ -589,6 +591,7 @@ var _WeaponValues = [...]Weapon{
 	BladeOfAtonement,
 	BloodsoakedRuins,
 	BloodtaintedGreatsword,
+	BreezeborneRefrain,
 	CalamityOfEshu,
 	CalamityQueller,
 	CashflowSupervision,
@@ -737,6 +740,7 @@ var _WeaponValues = [...]Weapon{
 	SerenitysCall,
 	SerpentSpine,
 	SharpshootersOath,
+	Silverdawn,
 	SilvershowerHeartstrings,
 	SilverSword,
 	SkyriderGreatsword,
@@ -809,7 +813,6 @@ var _WeaponValues = [...]Weapon{
 	StarsealedEdict,
 	NewBough,
 	WintersHeavyHeart,
-	BreezeborneRefrain,
 	HereticsMoltenBlade,
 	HymnOfTheMaelstrom,
 	InvalidWeapon,

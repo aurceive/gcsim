@@ -9,7 +9,7 @@ import (
 
 type char struct {
 	*tmpl.Character
-	excite       float64
+	will         float64
 	skillSrc     int
 	doEntrySkill bool
 	a4Buff       []float64
@@ -21,8 +21,8 @@ func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) er
 
 	c.EnergyMax = 60
 	c.NormalHitNum = normalHitNum
-	c.SkillCon = 3
-	c.BurstCon = 5
+	c.SkillCon = 5
+	c.BurstCon = 3
 
 	w.Character = &c
 

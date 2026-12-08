@@ -27,24 +27,34 @@ type Weapon struct {
 func (w *Weapon) SetIndex(idx int) { w.Index = idx }
 
 func (w *Weapon) Init() error {
-	for _, ch := range w.core.Player.Chars() {
-		ch.AddReactBonusMod(character.ReactBonusMod{
-			Base: modifier.NewBase(teamKey, -1),
-			Amount: func(ai info.AttackInfo) float64 {
-				if !ai.AttackTag.IsStellar() {
-					return 0
-				}
-				// The strongest active wielder is an assumption, not a verified game mechanic.
-				best := 0.0
-				for _, member := range w.core.Player.Chars() {
-					other, ok := member.Equip.Weapon.(*Weapon)
-					if ok && other.char.StatusDuration(buffKey) > 0 {
-						best = max(best, 0.18+0.06*float64(other.refine))
+	firstWielder := true
+	for _, member := range w.core.Player.Chars() {
+		other, ok := member.Equip.Weapon.(*Weapon)
+		if ok && other.char.Index() < w.char.Index() {
+			firstWielder = false
+			break
+		}
+	}
+	if firstWielder {
+		for _, ch := range w.core.Player.Chars() {
+			ch.AddReactBonusMod(character.ReactBonusMod{
+				Base: modifier.NewBase(teamKey, -1),
+				Amount: func(ai info.AttackInfo) float64 {
+					if !ai.AttackTag.IsStellar() {
+						return 0
 					}
-				}
-				return best
-			},
-		})
+					// The strongest active wielder is an assumption, not a verified game mechanic.
+					best := 0.0
+					for _, member := range w.core.Player.Chars() {
+						other, ok := member.Equip.Weapon.(*Weapon)
+						if ok && other.char.StatusDuration(buffKey) > 0 {
+							best = max(best, 0.18+0.06*float64(other.refine))
+						}
+					}
+					return best
+				},
+			})
+		}
 	}
 	return nil
 }
