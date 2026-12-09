@@ -1,11 +1,15 @@
 package main
 
 import (
+	"math"
 	"os"
 	"testing"
 
 	"github.com/genshinsim/gcsim/pkg/catalog"
+	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/keys"
+	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	excel "github.com/shizukayuki/excel-hk4e"
 	"go.yaml.in/yaml/v4"
 	"google.golang.org/protobuf/proto"
@@ -16,6 +20,7 @@ func TestLocalWeaponFallback(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+
 	oldRoot := projectRoot
 	oldWeapons := excel.WeaponExcelConfigData
 	projectRoot = root
@@ -31,6 +36,8 @@ func TestLocalWeaponFallback(t *testing.T) {
 		id              uint32
 		weapon          keys.Weapon
 	}{
+		{"internal/weapons/claymore/blazinglionfang/config.yml", "blazinglionfang", "Blazing Lionfang", "Пламенный клык льва", 12438, keys.BlazingLionfang},
+		{"internal/weapons/claymore/torrentsofspring/config.yml", "torrentsofspring", "Torrents of Spring", "Вешнее половодье", 12517, keys.TorrentsOfSpring},
 		{"internal/weapons/bow/breezebornerefrain/config.yml", "breezebornerefrain", "Breezeborne Refrain", "Напевы нежного ветра", 15437, keys.BreezeborneRefrain},
 		{"internal/weapons/catalyst/hymnofthemaelstrom/config.yml", "hymnofthemaelstrom", "Hymn of the Maelstrom", "Ода водоворота", 14524, keys.HymnOfTheMaelstrom},
 		{"internal/weapons/sword/hereticsmoltenblade/config.yml", "hereticsmoltenblade", "Heretic's Molten Blade", "Расплавленный клинок еретика", 11435, keys.HereticsMoltenBlade},
@@ -94,5 +101,28 @@ func TestLocalWeaponFallback(t *testing.T) {
 	cfg.LocalWeapon.Data = "missing.textproto"
 	if _, err := buildLocalWeaponSpec(cfg); err == nil {
 		t.Fatal("expected an error for a missing data file")
+	}
+}
+
+func TestNewLocalWeaponLevel90Stats(t *testing.T) {
+	for _, tt := range []struct {
+		key       keys.Weapon
+		baseATK   float64
+		stat      attributes.Stat
+		secondary float64
+	}{
+		{keys.BlazingLionfang, 510, attributes.ER, 0.459},
+		{keys.TorrentsOfSpring, 741, attributes.ATKP, 0.165},
+	} {
+		t.Run(tt.key.String(), func(t *testing.T) {
+			stats, err := character.WeaponBaseStat(info.WeaponProfile{Level: 90, MaxLevel: 90}, catalog.WeaponMap[tt.key])
+			if err != nil {
+				t.Fatal(err)
+			}
+			if math.Abs(stats[attributes.BaseATK]-tt.baseATK) > 0.6 || math.Abs(stats[tt.stat]-tt.secondary) > 0.001 {
+				t.Fatalf("level 90 base ATK = %v, secondary = %v; want %v and %v",
+					stats[attributes.BaseATK], stats[tt.stat], tt.baseATK, tt.secondary)
+			}
+		})
 	}
 }

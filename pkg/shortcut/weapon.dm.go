@@ -7,6 +7,8 @@ import (
 )
 
 var WeaponNameToKey = map[string]keys.Weapon{
+	"blazinglionfang":                 keys.BlazingLionfang,
+	"torrentsofspring":                keys.TorrentsOfSpring,
 	"absolution":                      keys.Absolution,
 	"akuoumaru":                       keys.Akuoumaru,
 	"alleyhunter":                     keys.AlleyHunter,

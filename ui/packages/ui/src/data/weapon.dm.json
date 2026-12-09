@@ -1,5 +1,19 @@
 {
   "data": {
+    "blazinglionfang": {
+      "id": 12438,
+      "key": "blazinglionfang",
+      "rarity": 4,
+      "weapon_class": "WEAPON_CLAYMORE",
+      "image_name": "UI_EquipIcon_Claymore_NatlanEventVennessa_Awaken"
+    },
+    "torrentsofspring": {
+      "id": 12517,
+      "key": "torrentsofspring",
+      "rarity": 5,
+      "weapon_class": "WEAPON_CLAYMORE",
+      "image_name": "UI_EquipIcon_Claymore_Anchor_Awaken"
+    },
     "absolution": {
       "id": 11515,
       "key": "absolution",

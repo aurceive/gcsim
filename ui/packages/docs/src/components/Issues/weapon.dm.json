@@ -1,4 +1,11 @@
 {
+  "blazinglionfang": [
+    "The damage is assumed to be Physical and to have a 3m radius; its actual element and area are unverified."
+  ],
+  "torrentsofspring": [
+    "Multiple wielders are assumed to provide only the strongest active effect.",
+    "Refreshing the base effect is assumed to also refresh its enhanced state."
+  ],
   "breezebornerefrain": [
     "Multiple wielders are assumed to have independent effects, with only the highest active refinement applying."
   ],

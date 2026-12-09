@@ -1,0 +1,15 @@
+use: pipeline
+kind: weapon
+name: torrentsofspring
+override:
+  id: 12517
+local_weapon:
+  name: Torrents of Spring
+  data: data.textproto
+  names:
+    Russian: Вешнее половодье
+
+docs:
+  issues:
+    - Multiple wielders are assumed to provide only the strongest active effect.
+    - Refreshing the base effect is assumed to also refresh its enhanced state.

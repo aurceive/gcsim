@@ -1,0 +1,14 @@
+use: pipeline
+kind: weapon
+name: blazinglionfang
+override:
+  id: 12438
+local_weapon:
+  name: Blazing Lionfang
+  data: data.textproto
+  names:
+    Russian: Пламенный клык льва
+
+docs:
+  issues:
+    - The damage is assumed to be Physical and to have a 3m radius; its actual element and area are unverified.

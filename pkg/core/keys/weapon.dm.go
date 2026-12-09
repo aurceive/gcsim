@@ -297,6 +297,8 @@ const (
 	WintersHeavyHeart                             // wintersheavyheart
 	HereticsMoltenBlade                           // hereticsmoltenblade
 	HymnOfTheMaelstrom                            // hymnofthemaelstrom
+	BlazingLionfang                               // blazinglionfang
+	TorrentsOfSpring                              // torrentsofspring
 	InvalidWeapon                                 // invalidweapon
 )
 
@@ -556,6 +558,8 @@ var _WeaponNames = [...]string{
 	"wintersheavyheart",
 	"hereticsmoltenblade",
 	"hymnofthemaelstrom",
+	"blazinglionfang",
+	"torrentsofspring",
 	"invalidweapon",
 }
 
@@ -815,5 +819,7 @@ var _WeaponValues = [...]Weapon{
 	WintersHeavyHeart,
 	HereticsMoltenBlade,
 	HymnOfTheMaelstrom,
+	BlazingLionfang,
+	TorrentsOfSpring,
 	InvalidWeapon,
 }
